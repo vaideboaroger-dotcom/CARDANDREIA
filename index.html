@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardápio de Fim de Ano — Guia da Cozinheira</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f3d2e 0%, #145a3a 100%);
+    color: #f5f1e6;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  header { text-align: center; padding: 24px 8px 16px; }
+  header h1 { font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; color: #f5d67b; }
+  header p { margin-top: 6px; color: #cfe3d6; font-size: 0.95rem; }
+  .badge {
+    display: inline-block; margin-top: 12px; padding: 6px 16px;
+    background: linear-gradient(90deg, #c9a227, #f5d67b);
+    color: #0f3d2e; border-radius: 999px; font-size: 0.85rem;
+    font-weight: 700; letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .search-box { position: sticky; top: 10px; z-index: 10; margin: 16px 0; }
+  .search-row { display: flex; gap: 8px; align-items: center; }
+  .search-row input {
+    flex: 1; padding: 14px 16px; font-size: 1rem;
+    border: 2px solid #2e6b4f; border-radius: 12px; outline: none;
+    background: #fff; color: #1f3a2e;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .search-row input:focus { border-color: #f5d67b; }
+  .btn-back {
+    display: none; padding: 14px 16px;
+    background: linear-gradient(90deg, #c9a227, #f5d67b);
+    color: #0f3d2e; border: none; border-radius: 12px;
+    font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .btn-back.show { display: inline-block; }
+  .category {
+    background: #fffaf0; color: #1f3a2e;
+    border-radius: 16px; margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+  .category-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 16px;
+    background: linear-gradient(90deg, #0f3d2e, #145a3a);
+    color: #f5d67b; font-weight: 700; font-size: 1.05rem;
+  }
+  .section-title {
+    padding: 10px 16px;
+    background: #fff3d6;
+    border-top: 1px solid #efe6d3;
+    border-bottom: 1px solid #efe6d3;
+    font-weight: 700; font-size: 0.95rem;
+    color: #0f3d2e;
+  }
+  .guest-list { list-style: none; }
+  .guest-list li {
+    padding: 12px 16px; border-bottom: 1px solid #efe6d3;
+    font-size: 0.95rem;
+  }
+  .guest-list li:last-child { border-bottom: none; }
+  .obs {
+    padding: 12px 16px;
+    background: #ffe9c7;
+    color: #7a3b00;
+    font-weight: 700;
+    border-top: 1px solid #efe6d3;
+  }
+  .whatsapp {
+    display: block;
+    margin: 16px auto;
+    padding: 14px 20px;
+    background: linear-gradient(90deg, #1faa59, #25d366);
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .no-result {
+    display: none; text-align: center; padding: 40px 16px;
+    color: #cfe3d6; font-size: 1rem;
+    background: rgba(255,255,255,0.08); border-radius: 16px;
+  }
+  .no-result.show { display: block; }
+  footer { text-align: center; padding: 24px 0; color: #a8c7b5; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🎄 Cardápio de Fim de Ano</h1>
+    <p>Guia da Cozinheira — cada dia com pratos, acompanhamentos, bebidas e sobremesas</p>
+    <div class="badge">5 dias para o evento</div>
+  </header>
+
+  <a class="whatsapp" href="https://wa.me/5512991677246" target="_blank">
+    💬 Falar com Roger no WhatsApp — (12) 99167-7246
+  </a>
+
+  <div class="search-box">
+    <div class="search-row">
+      <input type="text" id="search" placeholder="Buscar dia, prato, bebida..." autocomplete="off">
+      <button id="btnBack" class="btn-back">↩ Voltar</button>
+    </div>
+  </div>
+
+  <div id="noResult" class="no-result">❌ Nada encontrado.</div>
+  <div id="categories"></div>
+
+  <footer>Feito com carinho para a festa de fim de ano 🎉</footer>
+</div>
+
+<script>
+const cardapio = {
+  "📅 Dia 1": {
+    pratos: ["Galinhada", "Baião de dois"],
+    acompanhamentos: ["Arroz branco", "Farofa de cuscuz", "Salada de alface e tomate"],
+    bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
+    sobremesas: ["Doce de goiaba com queijo coalho"],
+    tarefas: [
+      "Separar panelas, travessas e utensílios",
+      "Deixar a cozinha organizada",
+      "Conferir se alguém tem alergia a algum produto"
+    ],
+    obs: "🔥 Tem churrasco!"
+  },
+  "📅 Dia 2": {
+    pratos: ["Peixe frito", "Arroz vermelho ao leite"],
+    acompanhamentos: ["Abóbora cozida", "Vinagrete"],
+    bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
+    sobremesas: ["Pudim de leite condensado"],
+    tarefas: [
+      "Separar panelas, travessas e utensílios",
+      "Deixar a cozinha organizada",
+      "Conferir se alguém tem alergia a algum produto"
+    ],
+    obs: "🔥 Tem churrasco!"
+  },
+  "📅 Dia 3": {
+    pratos: ["Frango assado", "Arroz branco"],
+    acompanhamentos: ["Batata doce assada", "Salada de repolho", "Vinagrete"],
+    bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
+    sobremesas: ["Mousse de maracujá"],
+    tarefas: [
+      "Separar panelas, travessas e utensílios",
+      "Deixar a cozinha organizada",
+      "Conferir se alguém tem alergia a algum produto"
+    ],
+    obs: "🔥 Tem churrasco!"
+  },
+  "📅 Dia 4": {
+    pratos: ["Carne assada", "Arroz com cenoura"],
+    acompanhamentos: ["Farofa de bacon", "Salada verde", "Maionese de legumes"],
+    bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
+    sobremesas: ["Rabanada"],
+    tarefas: [
+      "Separar panelas, travessas e utensílios",
+      "Deixar a cozinha organizada",
+      "Conferir se alguém tem alergia a algum produto"
+    ],
+    obs: "🔥 Tem churrasco!"
+  },
+  "📅 Dia 5": {
+    pratos: ["Chester assado", "Lombo de porco"],
+    acompanhamentos: ["Arroz com passas", "Salada de batata", "Salada de grão-de-bico"],
+    bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
+    sobremesas: ["Pudim de leite", "Cesta de frutas"],
+    tarefas: [
+      "Separar panelas, travessas e utensílios",
+      "Deixar a cozinha organizada",
+      "Conferir se alguém tem alergia a algum produto"
+    ],
+    obs: "🔥 Tem churrasco!"
+  }
+};
+
+const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const categoriesEl = document.getElementById("categories");
+const searchInput = document.getElementById("search");
+const noResultEl = document.getElementById("noResult");
+const btnBack = document.getElementById("btnBack");
+
+function render(filter = "") {
+  const term = normalize(filter.trim());
+  categoriesEl.innerHTML = "";
+  let anyVisible = false;
+
+  for (const [dia, grupo] of Object.entries(cardapio)) {
+    const sections = [
+      { titulo: "🍽️ Pratos principais", itens: grupo.pratos },
+      { titulo: "🥗 Saladas e Acompanhamentos", itens: grupo.acompanhamentos },
+      { titulo: "🥤 Bebidas", itens: grupo.bebidas },
+      { titulo: "🍰 Sobremesas", itens: grupo.sobremesas },
+      { titulo: "📝 Tarefas do dia", itens: grupo.tarefas }
+    ];
+
+    const diaMatches = normalize(dia).includes(term);
+    const filteredSections = sections.map(sec => ({
+      titulo: sec.titulo,
+      itens: term && !diaMatches ? sec.itens.filter(i => normalize(i).includes(term)) : sec.itens
+    })).filter(sec => sec.itens.length > 0);
+
+    if (term && !diaMatches && filteredSections.length === 0) continue;
+    anyVisible = true;
+
+    const catDiv = document.createElement("div");
+    catDiv.className = "category";
+
+    const header = document.createElement("div");
+    header.className = "category-header";
+    header.innerHTML = `<span>${dia}</span>`;
+    catDiv.appendChild(header);
+
+    filteredSections.forEach(sec => {
+      const secTitle = document.createElement("div");
+      secTitle.className = "section-title";
+      secTitle.textContent = sec.titulo;
+      catDiv.appendChild(secTitle);
+
+      const ul = document.createElement("ul");
+      ul.className = "guest-list";
+      sec.itens.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      catDiv.appendChild(ul);
+    });
+
+    const obs = document.createElement("div");
+    obs.className = "obs";
+    obs.textContent = grupo.obs;
+    catDiv.appendChild(obs);
+
+    categoriesEl.appendChild(catDiv);
+  }
+
+  noResultEl.classList.toggle("show", !anyVisible);
+  btnBack.classList.toggle("show", term.length > 0);
+}
+
+render();
+searchInput.addEventListener("input", e => render(e.target.value));
+btnBack.addEventListener("click", () => {
+  searchInput.value = "";
+  render();
+  searchInput.focus();
+});
+</script>
+</body>
+</html>
