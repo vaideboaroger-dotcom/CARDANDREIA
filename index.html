@@ -101,7 +101,7 @@
 <div class="container">
   <header>
     <h1>🎄 Cardápio de Fim de Ano</h1>
-    <p>Anfitriões: <strong>Andréia e Nilo</strong> — cada dia com pratos, acompanhamentos, bebidas e sobremesas</p>
+    <p>Anfitriões: <strong>Andréia e Nilo</strong> — cada dia com café da manhã, pratos, acompanhamentos, bebidas e sobremesas</p>
     <div class="badge">5 dias para o evento</div>
   </header>
 
@@ -123,10 +123,23 @@
 </div>
 
 <script>
+const cafeDaManha = [
+  "Café sem açúcar",
+  "Leite",
+  "Coalhada fresca",
+  "Pães e bolos diversos",
+  "Queijo coalho",
+  "Ovos fritos",
+  "Sucos diversos",
+  "Água de coco",
+  "Biscoitos regionais"
+];
+
 const cardapio = {
   "📅 Dia 1": {
+    cafe: cafeDaManha,
     pratos: ["Galinhada", "Baião de dois", "Arroz de leite"],
-    acompanhamentos: ["Arroz branco", "Farofa de cuscuz", "Salada de alface e tomate", "Batata doce"],
+    acompanhamentos: ["Arroz branco", "Farofa de cuscuz", "Salada de alface e tomate", "Batata doce cozida"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
     sobremesas: ["Doce de goiaba com queijo coalho"],
     tarefas: [
@@ -138,8 +151,9 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 2": {
-    pratos: ["Peixe frito", "Frango passarinho", "Arroz branco"],
-    acompanhamentos: ["Abóbora cozida", "Vinagrete", "Batata doce"],
+    cafe: cafeDaManha,
+    pratos: ["Peixe frito", "Arroz branco"],
+    acompanhamentos: ["Abóbora cozida", "Vinagrete", "Batata doce cozida"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
     sobremesas: ["Pudim de leite condensado"],
     tarefas: [
@@ -151,8 +165,9 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 3": {
-    pratos: ["Carneiro cozido", "Filé de frango", "Arroz branco"],
-    acompanhamentos: ["Batata doce assada", "Salada de repolho", "Vinagrete"],
+    cafe: cafeDaManha,
+    pratos: ["Carneiro cozido", "Arroz branco"],
+    acompanhamentos: ["Batata doce cozida", "Salada de repolho", "Vinagrete"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
     sobremesas: ["Mousse de maracujá"],
     tarefas: [
@@ -164,8 +179,9 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 4": {
+    cafe: cafeDaManha,
     pratos: ["Carneiro cozido", "Arroz de leite", "Arroz branco"],
-    acompanhamentos: ["Salada de alface e tomate", "Farofa de cuscuz", "Batata doce"],
+    acompanhamentos: ["Salada de alface e tomate", "Farofa de cuscuz", "Batata doce cozida"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
     sobremesas: ["Açaí"],
     tarefas: [
@@ -177,8 +193,9 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 5": {
+    cafe: cafeDaManha,
     pratos: ["Peixada", "Arroz de leite", "Arroz branco", "Filé de frango"],
-    acompanhamentos: ["Salada de alface e tomate", "Brócolis", "Xuxu cozido", "Batata doce"],
+    acompanhamentos: ["Salada de alface e tomate", "Brócolis", "Xuxu cozido", "Batata doce cozida"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
     sobremesas: ["Sorvete"],
     tarefas: [
@@ -204,6 +221,7 @@ function render(filter = "") {
 
   for (const [dia, grupo] of Object.entries(cardapio)) {
     const sections = [
+      { titulo: "☕ Café da manhã", itens: grupo.cafe },
       { titulo: "🍽️ Pratos principais", itens: grupo.pratos },
       { titulo: "🥗 Saladas e Acompanhamentos", itens: grupo.acompanhamentos },
       { titulo: "🥤 Bebidas", itens: grupo.bebidas },
