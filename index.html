@@ -42,6 +42,28 @@
     box-shadow: 0 4px 12px rgba(0,0,0,0.25);
   }
   .btn-back.show { display: inline-block; }
+  .btn-cafe {
+    display: block; width: 100%;
+    margin: 16px 0; padding: 14px 20px;
+    background: linear-gradient(90deg, #b5651d, #e0a458);
+    color: #fff; border: none; border-radius: 14px;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    text-align: center;
+  }
+  .cafe-box {
+    display: none;
+    background: #fffaf0; color: #1f3a2e;
+    border-radius: 16px; margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+  .cafe-box.show { display: block; }
+  .cafe-header {
+    padding: 14px 16px;
+    background: linear-gradient(90deg, #7a3b00, #b5651d);
+    color: #f5d67b; font-weight: 700; font-size: 1.05rem;
+  }
   .category {
     background: #fffaf0; color: #1f3a2e;
     border-radius: 16px; margin-bottom: 16px;
@@ -116,6 +138,19 @@
     </div>
   </div>
 
+  <button id="btnCafe" class="btn-cafe">☕ Ver café da manhã</button>
+
+  <div id="cafeBox" class="cafe-box">
+    <div class="cafe-header">☕ Café da manhã</div>
+    <ul class="guest-list">
+      <li>Café</li>
+      <li>Bolos e pães diversos</li>
+      <li>Biscoitos regionais</li>
+      <li>Iogurte</li>
+      <li>Mussarela</li>
+    </ul>
+  </div>
+
   <div id="noResult" class="no-result">❌ Nada encontrado.</div>
   <div id="categories"></div>
 
@@ -123,21 +158,8 @@
 </div>
 
 <script>
-const CAFE_PADRAO = [
-  "Pão francês",
-  "Queijo coalho",
-  "Presunto",
-  "Manteiga",
-  "Café",
-  "Leite",
-  "Suco de laranja",
-  "Bolo de milho",
-  "Frutas (banana, mamão, melão)"
-];
-
 const cardapio = {
   "📅 Dia 1": {
-    cafeDaManha: CAFE_PADRAO,
     pratos: ["Galinhada", "Baião de dois", "Arroz de leite"],
     acompanhamentos: ["Arroz branco", "Farofa de cuscuz", "Salada de alface e tomate", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -151,7 +173,6 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 2": {
-    cafeDaManha: CAFE_PADRAO,
     pratos: ["Peixe frito", "Escodinho de carne seca", "Frango passarinho", "Arroz branco"],
     acompanhamentos: ["Abóbora cozida", "Vinagrete", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -165,7 +186,6 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 3": {
-    cafeDaManha: CAFE_PADRAO,
     pratos: ["Carneiro cozido", "Filé de frango", "Arroz branco"],
     acompanhamentos: ["Batata doce assada", "Salada de repolho", "Vinagrete"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -179,7 +199,6 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 4": {
-    cafeDaManha: CAFE_PADRAO,
     pratos: ["Carneiro cozido", "Arroz de leite", "Arroz branco"],
     acompanhamentos: ["Salada de alface e tomate", "Farofa de cuscuz", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -193,7 +212,6 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 5": {
-    cafeDaManha: CAFE_PADRAO,
     pratos: ["Peixada", "Arroz de leite", "Arroz branco", "Filé de frango"],
     acompanhamentos: ["Salada de alface e tomate", "Brócolis", "Xuxu cozido", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -213,6 +231,8 @@ const categoriesEl = document.getElementById("categories");
 const searchInput = document.getElementById("search");
 const noResultEl = document.getElementById("noResult");
 const btnBack = document.getElementById("btnBack");
+const btnCafe = document.getElementById("btnCafe");
+const cafeBox = document.getElementById("cafeBox");
 
 function render(filter = "") {
   const term = normalize(filter.trim());
@@ -221,7 +241,6 @@ function render(filter = "") {
 
   for (const [dia, grupo] of Object.entries(cardapio)) {
     const sections = [
-      { titulo: "☕ Café da manhã", itens: grupo.cafeDaManha },
       { titulo: "🍽️ Pratos principais", itens: grupo.pratos },
       { titulo: "🥗 Saladas e Acompanhamentos", itens: grupo.acompanhamentos },
       { titulo: "🥤 Bebidas", itens: grupo.bebidas },
@@ -280,6 +299,11 @@ btnBack.addEventListener("click", () => {
   searchInput.value = "";
   render();
   searchInput.focus();
+});
+
+btnCafe.addEventListener("click", () => {
+  const isOpen = cafeBox.classList.toggle("show");
+  btnCafe.textContent = isOpen ? "🙈 Ocultar café da manhã" : "☕ Ver café da manhã";
 });
 </script>
 </body>
