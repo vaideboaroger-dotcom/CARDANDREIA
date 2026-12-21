@@ -123,8 +123,21 @@
 </div>
 
 <script>
+const CAFE_PADRAO = [
+  "Pão francês",
+  "Queijo coalho",
+  "Presunto",
+  "Manteiga",
+  "Café",
+  "Leite",
+  "Suco de laranja",
+  "Bolo de milho",
+  "Frutas (banana, mamão, melão)"
+];
+
 const cardapio = {
   "📅 Dia 1": {
+    cafeDaManha: CAFE_PADRAO,
     pratos: ["Galinhada", "Baião de dois", "Arroz de leite"],
     acompanhamentos: ["Arroz branco", "Farofa de cuscuz", "Salada de alface e tomate", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -138,6 +151,7 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 2": {
+    cafeDaManha: CAFE_PADRAO,
     pratos: ["Peixe frito", "Escodinho de carne seca", "Frango passarinho", "Arroz branco"],
     acompanhamentos: ["Abóbora cozida", "Vinagrete", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -151,6 +165,7 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 3": {
+    cafeDaManha: CAFE_PADRAO,
     pratos: ["Carneiro cozido", "Filé de frango", "Arroz branco"],
     acompanhamentos: ["Batata doce assada", "Salada de repolho", "Vinagrete"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -164,6 +179,7 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 4": {
+    cafeDaManha: CAFE_PADRAO,
     pratos: ["Carneiro cozido", "Arroz de leite", "Arroz branco"],
     acompanhamentos: ["Salada de alface e tomate", "Farofa de cuscuz", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -177,6 +193,7 @@ const cardapio = {
     obs: "🔥 Tem churrasco! Cozinha em sincronia com o churrasqueiro."
   },
   "📅 Dia 5": {
+    cafeDaManha: CAFE_PADRAO,
     pratos: ["Peixada", "Arroz de leite", "Arroz branco", "Filé de frango"],
     acompanhamentos: ["Salada de alface e tomate", "Brócolis", "Xuxu cozido", "Batata doce"],
     bebidas: ["Suco de frutas", "Cerveja", "Refrigerante", "Água com gás"],
@@ -204,6 +221,7 @@ function render(filter = "") {
 
   for (const [dia, grupo] of Object.entries(cardapio)) {
     const sections = [
+      { titulo: "☕ Café da manhã", itens: grupo.cafeDaManha },
       { titulo: "🍽️ Pratos principais", itens: grupo.pratos },
       { titulo: "🥗 Saladas e Acompanhamentos", itens: grupo.acompanhamentos },
       { titulo: "🥤 Bebidas", itens: grupo.bebidas },
